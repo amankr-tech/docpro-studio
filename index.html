@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>DocPro Studio — Universal Document Suite</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+        />
+        <style>
+            :root {
+                --bg: #f4f6fa;
+                --text: #141a22;
+                --muted: #5b6876;
+                --card: rgba(255, 255, 255, 0.72);
+                --line: rgba(20, 26, 34, 0.12);
+                --orange: #f28b32;
+                --blue: #2f8fdc;
+                --nav: rgba(244, 246, 250, 0.7);
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) {
+                    --bg: #0b1117;
+                    --text: #edf5fa;
+                    --muted: #9aabb8;
+                    --card: rgba(24, 35, 44, 0.6);
+                    --line: rgba(255, 255, 255, 0.12);
+                    --nav: rgba(11, 17, 23, 0.6);
+                }
+            }
+            :root[data-theme="dark"] {
+                --bg: #0b1117;
+                --text: #edf5fa;
+                --muted: #9aabb8;
+                --card: rgba(24, 35, 44, 0.6);
+                --line: rgba(255, 255, 255, 0.12);
+                --nav: rgba(11, 17, 23, 0.6);
+            }
+            html {
+                scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family:
+                    "Space Grotesk",
+                    Inter,
+                    ui-sans-serif,
+                    system-ui,
+                    -apple-system,
+                    "Segoe UI",
+                    sans-serif;
+                overflow-x: hidden;
+            }
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0 0 auto;
+                height: env(safe-area-inset-top, 0px);
+                z-index: 30;
+                background: var(--nav);
+                backdrop-filter: blur(14px);
+            }
+            #gl {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                pointer-events: none;
+            }
+            .glow {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at 15% 10%, rgba(242, 139, 50, 0.16), transparent 35%),
+                    radial-gradient(circle at 88% 30%, rgba(47, 143, 220, 0.16), transparent 38%);
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 31;
+                padding: calc(env(safe-area-inset-top, 0px) + 14px) clamp(16px, 4vw, 48px) 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: var(--nav);
+                backdrop-filter: blur(14px);
+                border-bottom: 1px solid var(--line);
+            }
+            .brand {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-weight: 700;
+                letter-spacing: -0.4px;
+            }
+            .mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                color: #fff;
+                font-size: 13px;
+                background: linear-gradient(135deg, var(--orange), #e06d15);
+                box-shadow: 0 8px 22px rgba(242, 139, 50, 0.35);
+            }
+            .brand b {
+                color: var(--orange);
+            }
+            nav a.cta,
+            .btn {
+                display: inline-block;
+                text-decoration: none;
+                border-radius: 999px;
+                padding: 11px 22px;
+                font-weight: 700;
+                font-size: 14px;
+                background: var(--orange);
+                color: #fff;
+                box-shadow: 0 10px 28px rgba(242, 139, 50, 0.35);
+                transition: transform 0.2s;
+            }
+            nav a.cta:hover,
+            .btn:hover {
+                transform: translateY(-2px) scale(1.03);
+            }
+            .btn.ghost {
+                background: transparent;
+                color: var(--text);
+                border: 1px solid var(--line);
+                box-shadow: none;
+            }
+            main {
+                position: relative;
+                z-index: 2;
+            }
+            section {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 110px clamp(20px, 6vw, 90px) 70px;
+            }
+            .tag {
+                display: inline-block;
+                align-self: flex-start;
+                padding: 7px 14px;
+                border-radius: 999px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                backdrop-filter: blur(10px);
+                font-size: 11px;
+                letter-spacing: 1.6px;
+                color: var(--muted);
+                font-weight: 700;
+            }
+            h1 {
+                font-size: clamp(44px, 8.5vw, 120px);
+                line-height: 0.98;
+                letter-spacing: -0.05em;
+                margin-top: 22px;
+                max-width: 11ch;
+            }
+            h1 span,
+            h2 span {
+                background: linear-gradient(100deg, #ff9d57, #6c9eff 70%, #9274ff);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            h2 {
+                font-size: clamp(32px, 5.5vw, 72px);
+                line-height: 1.02;
+                letter-spacing: -0.04em;
+                max-width: 14ch;
+            }
+            p.lead {
+                max-width: 46ch;
+                color: var(--muted);
+                font-size: clamp(15px, 1.5vw, 19px);
+                line-height: 1.65;
+                margin-top: 22px;
+            }
+            .row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 32px;
+            }
+            .hint {
+                margin-top: 44px;
+                font-size: 12px;
+                color: var(--muted);
+                letter-spacing: 2px;
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+            .hint i {
+                width: 1px;
+                height: 38px;
+                background: linear-gradient(var(--orange), transparent);
+                animation: drip 1.6s ease-in-out infinite;
+            }
+            @keyframes drip {
+                0% {
+                    transform: scaleY(0);
+                    transform-origin: top;
+                }
+                50% {
+                    transform: scaleY(1);
+                    transform-origin: top;
+                }
+                51% {
+                    transform-origin: bottom;
+                }
+                100% {
+                    transform: scaleY(0);
+                    transform-origin: bottom;
+                }
+            }
+            .right {
+                align-items: flex-end;
+                text-align: right;
+            }
+            .right .tag {
+                align-self: flex-end;
+            }
+            .right p.lead {
+                margin-left: auto;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin-top: 40px;
+                perspective: 1000px;
+            }
+            .card {
+                padding: 22px;
+                border-radius: 20px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                backdrop-filter: blur(14px);
+                transform-style: preserve-3d;
+                transition:
+                    transform 0.15s,
+                    border-color 0.2s;
+                will-change: transform;
+            }
+            .card:hover {
+                border-color: var(--orange);
+            }
+            .card i {
+                font-style: normal;
+                display: grid;
+                place-items: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--orange);
+                background: rgba(242, 139, 50, 0.14);
+                margin-bottom: 14px;
+                transform: translateZ(30px);
+            }
+            .card h3 {
+                font-size: 17px;
+                letter-spacing: -0.3px;
+                transform: translateZ(20px);
+            }
+            .card p {
+                font-size: 13.5px;
+                line-height: 1.6;
+                color: var(--muted);
+                margin-top: 8px;
+            }
+            .steps {
+                display: grid;
+                gap: 14px;
+                margin-top: 36px;
+                max-width: 560px;
+            }
+            .step {
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+                padding: 18px 20px;
+                border-radius: 18px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                backdrop-filter: blur(14px);
+                text-align: left;
+            }
+            .step b {
+                font-size: 26px;
+                color: var(--orange);
+                line-height: 1;
+            }
+            .step span {
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.55;
+            }
+            .step strong {
+                display: block;
+                color: var(--text);
+                margin-bottom: 3px;
+            }
+            .stats {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                margin-top: 36px;
+            }
+            .stat {
+                padding: 20px 26px;
+                border-radius: 18px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                backdrop-filter: blur(14px);
+            }
+            .stat b {
+                display: block;
+                font-size: clamp(30px, 4vw, 48px);
+                letter-spacing: -0.04em;
+                color: var(--orange);
+            }
+            .stat span {
+                font-size: 12px;
+                color: var(--muted);
+                letter-spacing: 1px;
+            }
+            .center {
+                align-items: center;
+                text-align: center;
+            }
+            .center .tag {
+                align-self: center;
+            }
+            .center h2,
+            .center p.lead {
+                margin-inline: auto;
+            }
+            footer {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                padding: 30px 20px calc(30px + env(safe-area-inset-bottom, 0px));
+                color: var(--muted);
+                font-size: 12px;
+                border-top: 1px solid var(--line);
+            }
+            #bar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 3px;
+                width: 0;
+                z-index: 40;
+                background: linear-gradient(90deg, var(--blue), var(--orange));
+            }
+            @media (max-width: 860px) {
+                .grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .right {
+                    align-items: flex-start;
+                    text-align: left;
+                }
+                .right .tag {
+                    align-self: flex-start;
+                }
+                .right p.lead {
+                    margin-left: 0;
+                }
+            }
+            @media (max-width: 560px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+                section {
+                    padding-top: 96px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+
+            /* ---------- restrained glass polish: original layout retained ---------- */
+            nav {
+                box-shadow: 0 8px 28px rgba(25, 39, 54, 0.055), inset 0 1px rgba(255,255,255,.7);
+                -webkit-backdrop-filter: blur(18px) saturate(135%);
+                backdrop-filter: blur(18px) saturate(135%);
+            }
+            .tag {
+                box-shadow: inset 0 1px rgba(255,255,255,.72), 0 5px 18px rgba(25,39,54,.035);
+            }
+            .card {
+                position: relative;
+                overflow: hidden;
+                background: linear-gradient(145deg, var(--card), rgba(255,255,255,.22));
+                border-color: rgba(255,255,255,.72);
+                box-shadow: 0 9px 28px rgba(25,39,54,.045), inset 0 1px rgba(255,255,255,.72);
+                transition:
+                    transform .22s cubic-bezier(.2,.7,.2,1),
+                    border-color .25s,
+                    box-shadow .25s,
+                    background .25s;
+            }
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0;
+                background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.68), transparent 58%);
+                transition: opacity .25s;
+            }
+            .card:hover {
+                border-color: rgba(242,139,50,.48);
+                box-shadow: 0 16px 38px rgba(25,39,54,.085), inset 0 1px rgba(255,255,255,.85);
+            }
+            .card:hover::before { opacity: 1; }
+            .step, .stat {
+                box-shadow: 0 8px 24px rgba(25,39,54,.035), inset 0 1px rgba(255,255,255,.65);
+            }
+            .btn, nav a.cta {
+                box-shadow: 0 8px 23px rgba(242,139,50,.25), inset 0 1px rgba(255,255,255,.28);
+            }
+            .btn.ghost:hover {
+                background: rgba(255,255,255,.34);
+                border-color: rgba(47,143,220,.42);
+                box-shadow: 0 8px 22px rgba(25,39,54,.055);
+            }
+            #gl { opacity: .96; }
+            @media (max-width: 560px) {
+                nav { padding-left: 16px; padding-right: 16px; }
+                .card { backdrop-filter: blur(12px); }
+            }
+
+
+            /* Practical copy sections: useful context, not extra promotional filler. */
+            .usecase-grid { margin-top: 30px; }
+            .usecase-card { min-height: 205px; }
+            .usecase-card i {
+                width: 36px; height: 36px; border-radius: 11px;
+                font-size: 10px; color: var(--blue);
+                background: rgba(47,143,220,.12);
+                transform: translateZ(20px);
+            }
+            .review-strip {
+                display: grid;
+                grid-template-columns: minmax(190px,.7fr) minmax(0,1.7fr);
+                gap: 24px;
+                margin-top: 28px;
+                padding: 22px 24px;
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                background: rgba(255,255,255,.42);
+                backdrop-filter: blur(12px);
+            }
+            .review-kicker {
+                display: block;
+                margin-bottom: 8px;
+                color: var(--orange);
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.1px;
+                text-transform: uppercase;
+            }
+            .review-heading h3 { font-size: 17px; letter-spacing: -.35px; }
+            .review-points { display: grid; gap: 11px; }
+            .review-points > div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: baseline; }
+            .review-points b { color: var(--text); font-size: 11px; }
+            .review-points span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+            @media (max-width: 860px) {
+                .review-strip { grid-template-columns: 1fr; gap: 17px; }
+            }
+            @media (max-width: 560px) {
+                .usecase-card { min-height: 180px; }
+                .review-strip { padding: 18px; }
+                .review-points > div { grid-template-columns: 66px 1fr; gap: 8px; }
+            }
+
+        </style>
+    </head>
+    <body>
+<div id="bar"></div>
+        <div class="glow"></div>
+        <canvas id="gl"></canvas>
+        <nav>
+            <div class="brand">
+                <div class="mark">DP</div>
+                <div>DocPro <b>Studio</b></div>
+            </div>
+            <a class="cta" href="https://github.com/amankr-tech/docpro-studio/releases/download/v1.0/DocProStudio.zip" download>Download for Windows</a>
+        </nav>
+        <main>
+            <section id="hero">
+                <span class="tag">PDF CONVERSION · OCR · FILE ORGANIZATION</span>
+                <h1>Convert, organize &amp; <span>review documents.</span></h1>
+                <p class="lead">
+                    DocPro Studio brings PDF/A conversion, PDF size reduction, TIFF export, OCR and bookmark-based splitting into one desktop workspace. Choose a task, process a document or batch, then inspect the output and job history.
+                </p>
+                <div class="row">
+                    <a class="btn" href="https://github.com/amankr-tech/docpro-studio/releases/download/v1.0/DocProStudio.zip" download>Download for Windows (.zip)</a>
+                    <a class="btn ghost" href="#tools">See Capabilities</a>
+                </div>
+                <div class="hint"><i></i>SCROLL TO EXPLORE</div>
+            </section>
+
+            <section id="tools">
+                <span class="tag">TOOLS BY TASK</span>
+                <h2>The document tools <span>you came here to use.</span></h2>
+                <div class="grid">
+                    <div class="card">
+                        <i>A</i>
+                        <h3>PDF/A — Level A profiles</h3>
+                        <p>Choose PDF/A-1a, 2a or 3a as the target profile. These profiles include structural requirements; conversion alone does not guarantee a fully accessible document, so review tags and reading order.</p>
+                    </div>
+                    <div class="card">
+                        <i>B</i>
+                        <h3>PDF/A — Level B profiles</h3>
+                        <p>Choose PDF/A-1b, 2b or 3b when reliable visual reproduction is the priority. Inspect fonts, colours and representative pages after conversion.</p>
+                    </div>
+                    <div class="card">
+                        <i>↓</i>
+                        <h3>PDF size reduction</h3>
+                        <p>Reduce large PDFs with the available compression settings. Compare the output at normal zoom because stronger compression can affect image and text detail.</p>
+                    </div>
+                    <div class="card">
+                        <i>TIF</i>
+                        <h3>PDF pages to TIFF</h3>
+                        <p>Export single-page or multi-page TIFF files at selectable resolutions from 150 to 600 DPI.</p>
+                    </div>
+                    <div class="card">
+                        <i>§</i>
+                        <h3>Split bookmarked PDFs</h3>
+                        <p>Divide a long bookmarked PDF into smaller sections and use the page-span map to see where each section begins and ends.</p>
+                    </div>
+                    <div class="card">
+                        <i>OCR</i>
+                        <h3>OCR for scanned pages</h3>
+                        <p>Create searchable text from scanned pages. English and Hindi are supported where the required OCR language data is available; always review names, dates and numbers.</p>
+                    </div>
+                    <div class="card">
+                        <i>→</i>
+                        <h3>TIFF images to PDF</h3>
+                        <p>Combine supported image files and multi-frame TIFF pages into one PDF. Check the page order in the exported file.</p>
+                    </div>
+                    <div class="card">
+                        <i>PDF</i>
+                        <h3>PDF/A to standard PDF</h3>
+                        <p>Create a regular PDF copy from an archival-format file when another workflow needs a standard PDF. This is format conversion, not password removal.</p>
+                    </div>
+                    <div class="card">
+                        <i>✕</i>
+                        <h3>Signature-field cleanup</h3>
+                        <p>Remove supported interactive signature fields from a separate working copy. Keep the original signed file: editing a signed PDF can affect its signature validity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="flow" class="right">
+                <span class="tag">HOW TO USE IT</span>
+                <h2>A clear process, from <span>input to output.</span></h2>
+                <div class="steps">
+                    <div class="step">
+                        <b>01</b><span><strong>Pick the operation</strong>Choose PDF/A conversion, compression, OCR, TIFF export or bookmark-based splitting.</span>
+                    </div>
+                    <div class="step">
+                        <b>02</b
+                        ><span
+                            ><strong>Add your documents</strong>Select an individual file or a supported batch, then check the selected inputs before starting.</span
+                        >
+                    </div>
+                    <div class="step">
+                        <b>03</b
+                        ><span
+                            ><strong>Review the output</strong>Open the exported file, inspect representative pages or OCR text, and check the recorded job details.</span
+                        >
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="usecases">
+                <span class="tag">COMMON TASKS</span>
+                <h2>Start with the file <span>you already have.</span></h2>
+                <p class="lead">A few examples of how the tools fit into everyday document work.</p>
+                <div class="grid usecase-grid">
+                    <div class="card usecase-card">
+                        <i>01</i>
+                        <h3>Scanned pages</h3>
+                        <p>Run OCR to make scanned pages searchable. Check the extracted text against the page image before copying it into another document.</p>
+                    </div>
+                    <div class="card usecase-card">
+                        <i>02</i>
+                        <h3>Long bookmarked PDFs</h3>
+                        <p>Split a large file into smaller sections using its bookmarks, then use the page-span map to locate the source material.</p>
+                    </div>
+                    <div class="card usecase-card">
+                        <i>03</i>
+                        <h3>Archival copies</h3>
+                        <p>Select the PDF/A profile requested by the recipient, inspect the exported pages and validate the file before formal submission.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="why">
+                <span class="tag">LOCAL WORKFLOW &amp; JOB HISTORY</span>
+                <h2>Process locally. <span>Keep a record.</span></h2>
+                <p class="lead">
+                    The desktop workspace is designed to process documents on your machine. Its history can record job details such as page counts, file-size changes and section information where available. The landing page loads its font and animation libraries separately from document processing.
+                </p>
+                <div class="stats">
+                    <div class="stat"><b>Local</b><span>PROCESSING WORKFLOW</span></div>
+                    <div class="stat"><b>1a / 2a / 3a</b><span>PDF/A TARGET PROFILES</span></div>
+                    <div class="stat"><b>150–600</b><span>TIFF DPI RANGE</span></div>
+                    <div class="stat"><b>CSV</b><span>HISTORY EXPORT</span></div>
+                </div>
+                <div class="review-strip">
+                    <div class="review-heading">
+                        <span class="review-kicker">A useful final check</span>
+                        <h3>Before you hand over a file</h3>
+                    </div>
+                    <div class="review-points">
+                        <div><b>OCR</b><span>Proofread names, dates and numbers against the scanned page.</span></div>
+                        <div><b>PDF/A</b><span>Check the requested profile and validate conformance for formal archival use.</span></div>
+                        <div><b>Signatures</b><span>Keep the original signed PDF separate from any edited working copy.</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="end" class="center">
+                <span class="tag">OPEN YOUR WORKSPACE</span>
+                <h2>Choose the task. <span>Work on the document.</span></h2>
+                <p class="lead">Open the desktop workspace, select a tool and process your files. Start with one document, review the result, then move on to a batch.</p>
+                <div class="row" style="justify-content: center">
+                    <a class="btn" href="https://github.com/amankr-tech/docpro-studio/releases/download/v1.0/DocProStudio.zip" download>Download DocPro Studio</a>
+                </div>
+            </section>
+        </main>
+        <footer>© DocPro Studio — PDF tools for desktop document workflows</footer>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <script>
+            (function () {
+                "use strict";
+
+                var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                var finePointer = window.matchMedia("(pointer: fine)").matches;
+                var S = { spread: 0, spin: 0, camZ: 9, camY: 0, camX: 0, tilt: 0, merge: 0, mobile: false };
+                var canvas = document.getElementById("gl");
+                var bar = document.getElementById("bar");
+                var renderer = null, scene = null, camera = null, group = null;
+                var pages = [], particles = [], rings = [];
+                var rafId = 0, pageVisible = !document.hidden;
+                var mx = 0, my = 0, cx = 0, cy = 0;
+                var N = 9;
+
+                function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+                function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+
+                /* ---------- refined Three.js document scene ---------- */
+                if (window.THREE && canvas) {
+                    try {
+                        renderer = new THREE.WebGLRenderer({
+                            canvas: canvas,
+                            alpha: true,
+                            antialias: true,
+                            powerPreference: "high-performance"
+                        });
+                        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+                        renderer.setClearColor(0x000000, 0);
+                        if ("outputEncoding" in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+                        if ("toneMapping" in renderer) {
+                            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                            renderer.toneMappingExposure = 1.12;
+                        }
+
+                        scene = new THREE.Scene();
+                        camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+                        group = new THREE.Group();
+                        scene.add(group);
+
+                        scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c6d2, 1.15));
+                        var keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+                        keyLight.position.set(3.5, 5, 7);
+                        scene.add(keyLight);
+
+                        var blueLight = new THREE.PointLight(0x8fc7f0, 0.7, 18);
+                        blueLight.position.set(-4, 1.5, 3);
+                        scene.add(blueLight);
+
+                        var warmLight = new THREE.PointLight(0xffb477, 0.5, 16);
+                        warmLight.position.set(4, -3, 2);
+                        scene.add(warmLight);
+
+                        var colors = [
+                            "#f28b32", "#2f8fdc", "#2d9d68",
+                            "#8b5cf6", "#0d9488", "#df4747",
+                            "#f28b32", "#2f8fdc", "#8b5cf6"
+                        ];
+
+                        function pageTex(color, index) {
+                            var cv = document.createElement("canvas");
+                            cv.width = 384;
+                            cv.height = 500;
+                            var g = cv.getContext("2d");
+                            g.fillStyle = "#ffffff";
+                            g.fillRect(0, 0, cv.width, cv.height);
+
+                            g.fillStyle = color;
+                            g.fillRect(0, 0, 384, 76);
+                            g.fillStyle = "rgba(255,255,255,.94)";
+                            g.fillRect(28, 29, 132, 13);
+                            g.fillStyle = "rgba(255,255,255,.56)";
+                            g.fillRect(28, 51, 82, 5);
+
+                            g.fillStyle = "#d8e0e7";
+                            for (var y = 112; y < 390; y += 28) {
+                                g.fillRect(30, y, (y / 28 + index) % 3 === 0 ? 310 : 260, 8);
+                                g.fillStyle = "#e5eaf0";
+                                g.fillRect(30, y + 12, 220, 4);
+                                g.fillStyle = "#d8e0e7";
+                            }
+
+                            g.fillStyle = color;
+                            g.globalAlpha = 0.17;
+                            g.fillRect(30, 410, 130, 54);
+                            g.globalAlpha = 1;
+                            g.fillStyle = "#b7c3cd";
+                            g.font = "bold 12px Arial";
+                            g.fillText("DOC / " + String(index + 1).padStart(2, "0"), 30, 485);
+
+                            var texture = new THREE.CanvasTexture(cv);
+                            texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                            if ("colorSpace" in texture) texture.colorSpace = THREE.SRGBColorSpace;
+                            else texture.encoding = THREE.sRGBEncoding;
+                            return texture;
+                        }
+
+                        /* Thin 3D paper boxes provide real edge depth while keeping the same fan animation. */
+                        var paperDepth = 0.035;
+                        for (var i = 0; i < N; i++) {
+                            var tex = pageTex(colors[i], i);
+                            var front = new THREE.MeshPhysicalMaterial({
+                                map: tex,
+                                roughness: 0.72,
+                                metalness: 0,
+                                clearcoat: 0.12,
+                                clearcoatRoughness: 0.65
+                            });
+                            var back = new THREE.MeshStandardMaterial({
+                                color: 0xf8fafc,
+                                roughness: 0.82
+                            });
+                            var edge = new THREE.MeshStandardMaterial({
+                                color: 0xe2e8ee,
+                                roughness: 0.88
+                            });
+                            var materials = [edge, edge, edge, edge, front, back];
+                            var mesh = new THREE.Mesh(
+                                new THREE.BoxGeometry(1.9, 2.5, paperDepth),
+                                materials
+                            );
+                            mesh.userData.a = (i / N) * Math.PI * 2;
+                            mesh.userData.index = i;
+                            group.add(mesh);
+                            pages.push(mesh);
+                        }
+
+                        /* Subtle orbital guides and light particles complement the original page fan. */
+                        var orbitMat = new THREE.MeshBasicMaterial({
+                            color: 0x6eacda, transparent: true, opacity: 0.19
+                        });
+                        var orbitMatWarm = new THREE.MeshBasicMaterial({
+                            color: 0xf28b32, transparent: true, opacity: 0.13
+                        });
+                        [3.45, 4.05].forEach(function (radius, index) {
+                            var ring = new THREE.Mesh(
+                                new THREE.TorusGeometry(radius, 0.008, 5, 150),
+                                index ? orbitMatWarm : orbitMat
+                            );
+                            ring.rotation.set(1.05 + index * 0.12, 0.22, index * 0.3);
+                            group.add(ring);
+                            rings.push(ring);
+                        });
+
+                        var particleGeo = new THREE.SphereGeometry(0.035, 10, 10);
+                        var particleMat = new THREE.MeshBasicMaterial({
+                            color: 0xffffff, transparent: true, opacity: 0.72
+                        });
+                        for (var j = 0; j < 24; j++) {
+                            var dot = new THREE.Mesh(particleGeo, particleMat);
+                            var angle = Math.random() * Math.PI * 2;
+                            var radius = 2.8 + Math.random() * 2.3;
+                            dot.position.set(Math.cos(angle) * radius, (Math.random() - 0.5) * 3.5, Math.sin(angle) * radius * 0.58);
+                            dot.userData = {
+                                angle: angle,
+                                radius: radius,
+                                speed: 0.025 + Math.random() * 0.035,
+                                phase: Math.random() * Math.PI * 2
+                            };
+                            group.add(dot);
+                            particles.push(dot);
+                        }
+
+                        function size() {
+                            var w = window.innerWidth;
+                            var h = window.innerHeight;
+                            renderer.setSize(w, h, false);
+                            camera.aspect = w / h;
+                            camera.updateProjectionMatrix();
+                            S.mobile = w < 760;
+                        }
+                        window.addEventListener("resize", size, { passive: true });
+                        size();
+                    } catch (e) {
+                        canvas.style.display = "none";
+                        if (renderer) renderer.dispose();
+                        renderer = null;
+                    }
+                } else if (canvas) {
+                    canvas.style.display = "none";
+                }
+
+                window.addEventListener("pointermove", function (e) {
+                    mx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+                    my = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+                }, { passive: true });
+
+                function render(t) {
+                    rafId = 0;
+                    if (!renderer || !pageVisible) return;
+                    rafId = requestAnimationFrame(render);
+
+                    cx += (mx - cx) * 0.045;
+                    cy += (my - cy) * 0.045;
+
+                    var time = t * 0.001;
+                    var spread = ease(S.spread);
+                    var merge = ease(S.merge);
+                    var radius = S.mobile ? 2.4 : 3.6;
+
+                    pages.forEach(function (page, i) {
+                        var angle = page.userData.a;
+                        var ringX = Math.cos(angle) * radius * spread;
+                        var ringZ = Math.sin(angle) * radius * spread;
+                        var stackX = (i - (N - 1) / 2) * 0.052;
+                        var stackZ = -i * 0.075;
+
+                        page.position.set(
+                            ringX + stackX * (1 - spread) * (1 - merge),
+                            Math.sin(time * 0.8 + i * 0.7) * 0.12 * spread,
+                            ringZ + stackZ * (1 - spread)
+                        );
+
+                        if (merge > 0) {
+                            page.position.x *= 1 - merge;
+                            page.position.z = page.position.z * (1 - merge) - i * 0.032 * merge;
+                            page.position.y *= 1 - merge;
+                        }
+
+                        page.rotation.set(
+                            S.tilt * 0.4 * spread,
+                            -angle * spread + (1 - spread) * (i - 4) * 0.04 + time * 0.1 * (1 - merge),
+                            (1 - spread) * (i - 4) * 0.015
+                        );
+                        if (spread > 0.01) {
+                            page.lookAt(page.position.x * 2, page.position.y, page.position.z * 2);
+                        }
+                    });
+
+                    group.rotation.y = S.spin + cx * 0.42;
+                    group.rotation.x = cy * 0.26;
+                    group.position.x = S.mobile ? 0 : S.camX;
+                    group.position.y = Math.sin(time * 0.34) * 0.035;
+                    camera.position.set(cx * -0.18, S.camY + cy * -0.12, S.camZ);
+                    camera.lookAt(0, 0, 0);
+
+                    rings.forEach(function (ring, index) {
+                        ring.rotation.z += 0.00028 * (index + 1);
+                    });
+                    particles.forEach(function (dot) {
+                        var d = dot.userData;
+                        var a = d.angle + time * d.speed;
+                        dot.position.x = Math.cos(a) * d.radius;
+                        dot.position.z = Math.sin(a) * d.radius * 0.58;
+                        dot.position.y += Math.sin(time * 0.6 + d.phase) * 0.0007;
+                    });
+
+                    renderer.render(scene, camera);
+                }
+
+                function startRender() {
+                    if (renderer && pageVisible && !rafId) rafId = requestAnimationFrame(render);
+                }
+                document.addEventListener("visibilitychange", function () {
+                    pageVisible = !document.hidden;
+                    if (pageVisible) startRender();
+                    else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+                });
+                startRender();
+
+                /* ---------- scroll choreography: retain the original fan / orbit / merge sequence ---------- */
+                function updateProgress() {
+                    if (!bar) return;
+                    var max = document.documentElement.scrollHeight - window.innerHeight;
+                    var progress = max > 0 ? window.scrollY / max : 0;
+                    bar.style.width = (progress * 100) + "%";
+                    return progress;
+                }
+
+                var hasGsap = !!(window.gsap && window.ScrollTrigger);
+                if (hasGsap) {
+                    try {
+                        gsap.registerPlugin(ScrollTrigger);
+                        ScrollTrigger.create({
+                            start: 0,
+                            end: "max",
+                            onUpdate: function (self) {
+                                if (bar) bar.style.width = self.progress * 100 + "%";
+                            }
+                        });
+
+                        if (reduce) {
+                            S.spread = 0.6;
+                            S.camZ = 10;
+                        } else {
+                            var timeline = gsap.timeline({
+                                scrollTrigger: {
+                                    trigger: "main",
+                                    start: "top top",
+                                    end: "bottom bottom",
+                                    scrub: 1.2
+                                }
+                            });
+                            timeline.to(S, { camZ: 10, camX: 2, duration: 1 })
+                                .to(S, { spread: 1, spin: Math.PI * 1.2, camX: 0, camY: 0.6, tilt: 1, duration: 2 }, 0)
+                                .to(S, { camZ: 12, camY: 2.2, spin: Math.PI * 2.6, duration: 2 }, 2)
+                                .to(S, { camZ: 9, camY: 0.2, spin: Math.PI * 3.6, camX: -2, duration: 2 }, 4)
+                                .to(S, { spread: 0, merge: 1, spin: Math.PI * 4, camZ: 6, camX: 0, camY: 0, tilt: 0, duration: 2 }, 6);
+
+                            gsap.utils.toArray("section").forEach(function (section) {
+                                var items = section.querySelectorAll(".tag,h1,h2,p.lead,.row,.hint,.card,.step,.stat");
+                                gsap.from(items, {
+                                    y: 42,
+                                    opacity: 0,
+                                    duration: 0.85,
+                                    stagger: 0.075,
+                                    ease: "power3.out",
+                                    scrollTrigger: { trigger: section, start: "top 70%" }
+                                });
+                            });
+                            gsap.from("h1 span", { backgroundPosition: "200% 0", duration: 1.6 });
+
+                            document.querySelectorAll(".card").forEach(function (card) {
+                                card.addEventListener("pointermove", function (e) {
+                                    var rect = card.getBoundingClientRect();
+                                    var x = (e.clientX - rect.left) / rect.width;
+                                    var y = (e.clientY - rect.top) / rect.height;
+                                    card.style.setProperty("--mx", (x * 100) + "%");
+                                    card.style.setProperty("--my", (y * 100) + "%");
+                                    card.style.transform = "perspective(900px) rotateY(" + (x - 0.5) * 9 +
+                                        "deg) rotateX(" + (0.5 - y) * 9 + "deg) translateZ(7px)";
+                                });
+                                card.addEventListener("pointerleave", function () {
+                                    card.style.transform = "";
+                                });
+                            });
+                        }
+                    } catch (e) {
+                        hasGsap = false;
+                    }
+                }
+
+                /* Native fallback keeps scroll-driven 3D working if animation CDNs fail. */
+                if (!hasGsap) {
+                    var nativeTick = false;
+                    function nativeScroll() {
+                        if (nativeTick) return;
+                        nativeTick = true;
+                        requestAnimationFrame(function () {
+                            var p = updateProgress() || 0;
+                            if (reduce) {
+                                S.spread = 0.6;
+                                S.camZ = 10;
+                            } else {
+                                S.spread = ease(clamp((p - 0.08) / 0.2, 0, 1)) * (1 - ease(clamp((p - 0.78) / 0.18, 0, 1)));
+                                S.merge = ease(clamp((p - 0.78) / 0.18, 0, 1));
+                                S.spin = p * Math.PI * 4;
+                                S.camZ = 9 + Math.sin(p * Math.PI) * 2.5;
+                                S.camY = Math.sin(p * Math.PI * 2) * 1.2;
+                                S.camX = Math.sin(p * Math.PI * 2) * 1.7;
+                                S.tilt = S.spread;
+                            }
+                            nativeTick = false;
+                        });
+                    }
+                    window.addEventListener("scroll", nativeScroll, { passive: true });
+                    window.addEventListener("resize", nativeScroll, { passive: true });
+                    nativeScroll();
+
+                    if ("IntersectionObserver" in window && !reduce) {
+                        var revealObserver = new IntersectionObserver(function (entries, observer) {
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) {
+                                    entry.target.style.transition = "opacity .75s ease, transform .75s ease";
+                                    entry.target.style.opacity = "1";
+                                    entry.target.style.transform = "translateY(0)";
+                                    observer.unobserve(entry.target);
+                                }
+                            });
+                        }, { threshold: 0.12 });
+                        document.querySelectorAll(".tag,h1,h2,p.lead,.row,.hint,.card,.step,.stat").forEach(function (item) {
+                            item.style.opacity = "0";
+                            item.style.transform = "translateY(28px)";
+                            revealObserver.observe(item);
+                        });
+                    }
+                }
+
+                if (reduce) {
+                    S.spread = 0.6;
+                    S.camZ = 10;
+                }
+
+                window.addEventListener("pagehide", function () {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    if (renderer) renderer.dispose();
+                }, { once: true });
+            })();
+        </script>
+    </body>
+</html>
